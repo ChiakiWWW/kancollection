@@ -3,47 +3,49 @@ using UnityEngine.UI;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField, Min(1f)] private float maxHealth = 100f;
+    [SerializeField, Min(0f)] private float Mhealth = 100f;
     [SerializeField] private Slider healthBar;
 
-    private float currentHealth;
-    private bool isDead;
+    private float ch;    // 当前血量
+    private bool baba;   // 死亡标记
 
     private void Awake()
     {
-        currentHealth = maxHealth;
-        UpdateBar();
+        ch = Mhealth;
+        updateBar();
     }
 
-    public void TakeDamage(float damage)
+    public void td(float damage)   // 扣血
     {
-        if (isDead || damage <= 0f) return;
+        if (ch <= 0f || baba) return;
 
-        currentHealth = Mathf.Max(0f, currentHealth - damage);
-        UpdateBar();
+        ch = Mathf.Max(0f, ch - damage);
+        updateBar();
 
-        if (currentHealth <= 0f)
+        if (ch <= 0f)
         {
-            isDead = true;
-            Debug.Log($"{gameObject.name} 已死亡");
-
-            // 后续在这里接死亡动画、禁用控制或重生。
+            baba = true;
+            Debug.Log("你死了");
         }
     }
 
-    private void UpdateBar()
+    private void updateBar()
     {
-        if (healthBar == null) return;
+        if (healthBar == null)
+        {
+            Debug.LogError("Health 的 Health Bar 没拖东西，血条不会动。", this);
+            return;
+        }
 
         healthBar.minValue = 0f;
-        healthBar.maxValue = maxHealth;
-        healthBar.value = currentHealth;
+        healthBar.maxValue = Mhealth;
+        healthBar.value = ch;
     }
 
-    [ContextMenu("测试：扣除20点血")]
-    private void TestDamage()
+    [ContextMenu("测试扣血")]
+    private void testDamage()
     {
-        if (Application.isPlaying)
-            TakeDamage(20f);
+        if (!Application.isPlaying) return;
+        td(10f);
     }
 }

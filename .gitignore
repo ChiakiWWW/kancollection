@@ -20,3 +20,7 @@
 /[Uu]ser[Ss]ettings/
 /[Bb]uild/
 /[Bb]uilds/
+
+# 超过 GitHub 100MB 上限的模型源文件
+/Assets/ShimakazeOriginal/shimakaze_original_85.fbx
+/Assets/ShimakazeDiagnostics/Generic_shimakaze_original_85.fbx
